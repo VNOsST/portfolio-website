@@ -11,6 +11,15 @@ interface SpotifyTokenResponse {
   expires_in: number
 }
 
+const SPOTIFY_OAUTH_ERRORS = new Set([
+  "invalid_client",
+  "invalid_grant",
+  "invalid_request",
+  "invalid_scope",
+  "unauthorized_client",
+  "unsupported_grant_type",
+])
+
 interface SpotifyTrack {
   name: string
   artists: Array<{ name: string }>
@@ -174,7 +183,10 @@ export default {
 
       return response
     } catch (error) {
-      console.error(error)
+      console.error(
+        error instanceof Error ? error.message : "Spotify request failed",
+        error
+      )
       return new Response(
         JSON.stringify({ error: "Failed to fetch Spotify data" }),
         {
@@ -202,7 +214,13 @@ async function getAccessToken(env: Env): Promise<string> {
   })
 
   if (!response.ok) {
-    throw new Error(`Token refresh failed: ${response.status}`)
+    const data = (await response.json().catch(() => null)) as {
+      error?: unknown
+    } | null
+    const code = data?.error
+    const reason =
+      typeof code === "string" && SPOTIFY_OAUTH_ERRORS.has(code) ? ` (${code})` : ""
+    throw new Error(`Spotify token refresh failed: HTTP ${response.status}${reason}`)
   }
 
   const data = (await response.json()) as SpotifyTokenResponse

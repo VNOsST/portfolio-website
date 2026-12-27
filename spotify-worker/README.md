@@ -16,28 +16,32 @@ This Cloudflare Worker fetches your Spotify activity (currently playing or last 
 1. Go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
 2. Click **"Create app"**.
 3. Fill in the app name and description.
-4. For **Redirect URI**, use: `http://localhost:3000/callback` (we only need this once to get the refresh token).
+4. Register `http://127.0.0.1:3000/callback` as a **Redirect URI**.
 5. Save the **Client ID** and **Client Secret**.
 
 ### 2. Get a Refresh Token
 
-**Manual steps:**
-
 1. Build the authorization URL:
    ```
-   https://accounts.spotify.com/authorize?client_id=YOUR_CLIENT_ID&response_type=code&redirect_uri=http://localhost:3000/callback&scope=user-read-currently-playing,user-read-recently-played
+   https://accounts.spotify.com/authorize?client_id=YOUR_CLIENT_ID&response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A3000%2Fcallback&scope=user-read-currently-playing%20user-read-recently-played
    ```
-2. Open it in your browser and authorize.
-3. Copy the `code` from the redirected URL.
-4. Exchange the code for tokens:
+2. Open it in your browser and authorize with the Spotify account whose activity the worker displays.
+3. Copy the `code` query parameter from the redirected URL. With no local server running, the browser may show a connection error while still displaying the callback URL in the address bar.
+4. Exchange the code in a local Bash session. Enter the app's Client Secret when `curl` asks for a password.
    ```bash
-   curl -X POST "https://accounts.spotify.com/api/token" \
-     -H "Content-Type: application/x-www-form-urlencoded" \
-     -d "grant_type=authorization_code&code=YOUR_CODE&redirect_uri=http://localhost:3000/callback&client_id=YOUR_CLIENT_ID&client_secret=YOUR_CLIENT_SECRET"
+   read -r -p 'Spotify Client ID: ' spotify_client_id
+   read -r -s -p 'Spotify authorization code: ' spotify_code
+   printf '\n'
+   curl -sS https://accounts.spotify.com/api/token \
+     --user "$spotify_client_id" \
+     --data-urlencode 'grant_type=authorization_code' \
+     --data-urlencode "code=$spotify_code" \
+     --data-urlencode 'redirect_uri=http://127.0.0.1:3000/callback'
+   unset spotify_client_id spotify_code
    ```
-5. Save the **`refresh_token`** from the response.
+5. Copy the **`refresh_token`** from the response for the Wrangler secret prompt.
 
-> **Note:** The refresh token never expires (unless you revoke it), so you only need to do this once.
+Spotify refresh tokens expire 180 days after authorization. Access-token refreshes do not extend that deadline. See [Spotify's refresh-token documentation](https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens).
 
 ### 3. Deploy the Worker
 
@@ -73,8 +77,22 @@ This Cloudflare Worker fetches your Spotify activity (currently playing or last 
 
 5. Copy the deployed worker URL and add it to your frontend `.env.local`:
    ```
-   VITE_SPOTIFY_WORKER_URL=https://spotify-activity-worker.your-subdomain.workers.dev
+   VITE_SPOTIFY_WORKER_URL=https://spotify.samton.dev
    ```
+
+## Restore a Failing Worker
+
+Open the failed request's console event in Cloudflare Workers Logs. The worker logs Spotify's HTTP status and its OAuth error code when available.
+
+- `invalid_grant` means Spotify rejected the stored refresh token. Repeat the authorization steps with the existing Spotify app, then run `npx wrangler secret put SPOTIFY_REFRESH_TOKEN` from `spotify-worker/` and paste the new token at the prompt. Wrangler deploys the secret update immediately. [Cloudflare Workers secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+- `invalid_client` means Spotify rejected the app credentials. Compare `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` with the existing app's Dashboard values and update the mismatched secret.
+- HTTP `429` or `5xx` from Spotify indicates a temporary failure. Check again later before replacing credentials.
+
+Verify the live worker with a fresh cache key after the update.
+
+```bash
+curl -fsS "https://spotify.samton.dev/?check=$(date +%s)"
+```
 
 ## Response Format
 
