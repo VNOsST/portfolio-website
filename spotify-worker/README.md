@@ -98,14 +98,15 @@ curl -fsS "https://spotify.samton.dev/?check=$(date +%s)"
 
 ```json
 {
-  "isPlaying": true,
+  "isPlaying": false,
   "title": "Song Name",
   "artist": "Artist Name",
   "album": "Album Name",
   "albumImageUrl": "https://i.scdn.co/image/...",
   "songUrl": "https://open.spotify.com/track/...",
-  "playedAt": "2025-05-01T12:00:00.000Z" // only present when not playing
+  "explicit": false,
+  "playedAt": "2025-05-01T12:00:00.000Z"
 }
 ```
 
-If no data is available, the worker returns `null`.
+The worker includes `playedAt` for recently played tracks. If no linkable track is available, the worker returns `null`.

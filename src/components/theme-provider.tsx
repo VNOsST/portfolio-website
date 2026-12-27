@@ -1,4 +1,13 @@
-import * as React from "react"
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react"
+import type { ReactNode } from "react"
 
 type Theme = "dark" | "light" | "system"
 
@@ -9,20 +18,28 @@ interface ThemeProviderState {
   toggleTheme: () => void
 }
 
-const ThemeProviderContext = React.createContext<
-  ThemeProviderState | undefined
->(undefined)
+const ThemeProviderContext = createContext<ThemeProviderState | undefined>(
+  undefined
+)
+
+const DARK_MODE_QUERY = "(prefers-color-scheme: dark)"
+
+function subscribeToSystemTheme(onChange: () => void) {
+  const media = window.matchMedia(DARK_MODE_QUERY)
+  media.addEventListener("change", onChange)
+  return () => media.removeEventListener("change", onChange)
+}
 
 export function ThemeProvider({
   children,
   defaultTheme = "system",
   storageKey = "portfolio-theme",
 }: {
-  children: React.ReactNode
+  children: ReactNode
   defaultTheme?: Theme
   storageKey?: string
 }) {
-  const [theme, setThemeState] = React.useState<Theme>(() => {
+  const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem(storageKey)
       if (stored === "dark" || stored === "light" || stored === "system") {
@@ -32,44 +49,21 @@ export function ThemeProvider({
     return defaultTheme
   })
 
-  const [resolvedTheme, setResolvedTheme] = React.useState<"dark" | "light">(
-    "light"
+  const prefersDark = useSyncExternalStore(
+    subscribeToSystemTheme,
+    () => window.matchMedia(DARK_MODE_QUERY).matches,
+    () => false
   )
+  const resolvedTheme =
+    theme === "system" ? (prefersDark ? "dark" : "light") : theme
 
-  React.useEffect(() => {
+  useEffect(() => {
     const root = window.document.documentElement
     root.classList.remove("light", "dark")
+    root.classList.add(resolvedTheme)
+  }, [resolvedTheme])
 
-    let resolved: "dark" | "light"
-    if (theme === "system") {
-      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light"
-    } else {
-      resolved = theme
-    }
-
-    root.classList.add(resolved)
-    setResolvedTheme(resolved)
-  }, [theme])
-
-  React.useEffect(() => {
-    if (theme !== "system") return
-
-    const media = window.matchMedia("(prefers-color-scheme: dark)")
-    const handler = (e: MediaQueryListEvent) => {
-      const root = window.document.documentElement
-      root.classList.remove("light", "dark")
-      const resolved = e.matches ? "dark" : "light"
-      root.classList.add(resolved)
-      setResolvedTheme(resolved)
-    }
-
-    media.addEventListener("change", handler)
-    return () => media.removeEventListener("change", handler)
-  }, [theme])
-
-  const setTheme = React.useCallback(
+  const setTheme = useCallback(
     (newTheme: Theme) => {
       localStorage.setItem(storageKey, newTheme)
       setThemeState(newTheme)
@@ -77,11 +71,11 @@ export function ThemeProvider({
     [storageKey]
   )
 
-  const toggleTheme = React.useCallback(() => {
+  const toggleTheme = useCallback(() => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark")
   }, [resolvedTheme, setTheme])
 
-  const value = React.useMemo(
+  const value = useMemo(
     () => ({ theme, setTheme, resolvedTheme, toggleTheme }),
     [theme, setTheme, resolvedTheme, toggleTheme]
   )
@@ -94,7 +88,7 @@ export function ThemeProvider({
 }
 
 export function useTheme() {
-  const context = React.useContext(ThemeProviderContext)
+  const context = useContext(ThemeProviderContext)
   if (!context) {
     throw new Error("useTheme must be used within a ThemeProvider")
   }

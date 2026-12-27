@@ -7,7 +7,9 @@ export function SkillsSection({ compact }: { compact?: boolean }) {
   const navigate = useNavigate()
 
   function handleSkillClick(id: TechnologyId) {
-    navigate({ to: "/work", search: { tech: id } })
+    navigate({ to: "/work", search: { tech: id } }).catch((error: unknown) => {
+      console.error("Could not open work page", error)
+    })
   }
 
   const content = (
@@ -45,7 +47,9 @@ export function SkillsSection({ compact }: { compact?: boolean }) {
     </>
   )
 
-  if (compact) return content
+  if (compact) {
+    return content
+  }
 
   return (
     <section id="skills" className="scroll-mt-16 py-12 sm:py-16">

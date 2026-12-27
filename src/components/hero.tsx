@@ -26,7 +26,7 @@ export function Hero() {
           <div className="flex items-center gap-4">
             <Avatar className="h-16 w-16 border border-border">
               <AvatarImage
-                src={buildImageUrl(profile.avatar!)}
+                src={profile.avatar ? buildImageUrl(profile.avatar) : undefined}
                 alt={profile.name}
                 className="object-cover"
               />

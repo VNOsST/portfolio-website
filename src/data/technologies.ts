@@ -287,15 +287,15 @@ export function getTechnology(id: TechnologyId): Technology {
 
 export function getDescendants(id: TechnologyId): Array<TechnologyId> {
   const result: Array<TechnologyId> = []
-  for (const tech of Object.values(technologies) as Array<Technology>) {
+  for (const techId of getAllTechnologyIds()) {
+    const tech = getTechnology(techId)
     const parentIds = Array.isArray(tech.parentId)
       ? tech.parentId
       : tech.parentId
         ? [tech.parentId]
         : []
     if (parentIds.includes(id)) {
-      result.push(tech.id as TechnologyId)
-      result.push(...getDescendants(tech.id as TechnologyId))
+      result.push(techId, ...getDescendants(techId))
     }
   }
   return result
@@ -317,18 +317,22 @@ export function matchesAnyTechnologyFilter(
   itemTechIds: Array<TechnologyId>,
   filterIds: Array<TechnologyId>
 ): boolean {
-  if (filterIds.length === 0) return true
+  if (filterIds.length === 0) {
+    return true
+  }
   return filterIds.some((filterId) =>
     matchesTechnologyFilter(itemTechIds, filterId)
   )
 }
 
 export function getAllTechnologyIds(): Array<TechnologyId> {
-  return Object.keys(technologies) as Array<TechnologyId>
+  return Object.keys(technologies).filter((id): id is TechnologyId =>
+    Object.hasOwn(technologies, id)
+  )
 }
 
 export function getRootTechnologies(): Array<Technology> {
-  return (Object.values(technologies) as Array<Technology>).filter(
-    (t) => !t.parentId
-  )
+  return getAllTechnologyIds()
+    .map(getTechnology)
+    .filter((tech) => !tech.parentId)
 }

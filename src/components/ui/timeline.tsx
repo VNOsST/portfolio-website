@@ -1,10 +1,11 @@
-import * as React from "react"
+import { createContext, useContext } from "react"
+import type { HTMLAttributes } from "react"
 import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-const TimelineContext = React.createContext<{
+const TimelineContext = createContext<{
   color?: "primary" | "secondary" | "info" | "success" | "warning" | "error"
 }>({ color: "secondary" })
 
@@ -22,7 +23,7 @@ const timelineVariants = cva("relative", {
 
 interface TimelineProps
   extends
-    React.HTMLAttributes<HTMLDivElement>,
+    HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof timelineVariants> {
   color?: "primary" | "secondary" | "info" | "success" | "warning" | "error"
 }
@@ -46,10 +47,7 @@ function Timeline({
   )
 }
 
-function TimelineItem({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+function TimelineItem({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn("relative flex gap-4 pb-8 last:pb-0", className)}
@@ -61,7 +59,7 @@ function TimelineItem({
 function TimelineHeader({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn("flex w-6 shrink-0 flex-col items-center", className)}
@@ -73,8 +71,8 @@ function TimelineHeader({
 function TimelineSeparator({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  const { color = "secondary" } = React.useContext(TimelineContext)
+}: HTMLAttributes<HTMLDivElement>) {
+  const { color = "secondary" } = useContext(TimelineContext)
 
   const colorClasses = {
     primary: "bg-primary",
@@ -101,8 +99,8 @@ function TimelineIcon({
   className,
   children,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  const { color = "secondary" } = React.useContext(TimelineContext)
+}: HTMLAttributes<HTMLDivElement>) {
+  const { color = "secondary" } = useContext(TimelineContext)
 
   const colorClasses = {
     primary: "bg-primary text-primary-foreground",
@@ -127,10 +125,7 @@ function TimelineIcon({
   )
 }
 
-function TimelineBody({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+function TimelineBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("flex-1 pt-0.5", className)} {...props} />
 }
 

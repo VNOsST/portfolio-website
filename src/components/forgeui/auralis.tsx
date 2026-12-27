@@ -83,6 +83,15 @@ export interface AuralisProps {
 
 const DEFAULT_COLORS = ["#38bdf8", "#60a5fa", "#1e40af"]
 
+function hexToRgb(hex: string): [number, number, number] {
+  const h = hex.replace("#", "")
+  return [
+    Number.parseInt(h.slice(0, 2), 16) / 255,
+    Number.parseInt(h.slice(2, 4), 16) / 255,
+    Number.parseInt(h.slice(4, 6), 16) / 255,
+  ]
+}
+
 const Auralis = ({
   colors = DEFAULT_COLORS,
   speed = 0.3,
@@ -93,36 +102,41 @@ const Auralis = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
 
-  const hexToRgb = (hex: string): [number, number, number] => {
-    const h = hex.replace("#", "")
-    return [
-      parseInt(h.slice(0, 2), 16) / 255,
-      parseInt(h.slice(2, 4), 16) / 255,
-      parseInt(h.slice(4, 6), 16) / 255,
-    ]
-  }
-
   useEffect(() => {
     const canvas = canvasRef.current
     const container = containerRef.current
-    if (!canvas || !container) return
+    if (!canvas || !container) {
+      return
+    }
 
     const gl = canvas.getContext("webgl", { antialias: true })
-    if (!gl) return
+    if (!gl) {
+      return
+    }
 
     const createShader = (type: number, src: string) => {
-      const s = gl.createShader(type)!
+      const s = gl.createShader(type)
+      if (!s) {
+        return null
+      }
       gl.shaderSource(s, src)
       gl.compileShader(s)
       return s
     }
 
     const program = gl.createProgram()
-    gl.attachShader(program, createShader(gl.VERTEX_SHADER, vertexShaderGLSL))
-    gl.attachShader(
-      program,
-      createShader(gl.FRAGMENT_SHADER, fragmentShaderGLSL)
-    )
+    const vertexShader = createShader(gl.VERTEX_SHADER, vertexShaderGLSL)
+    const fragmentShader = createShader(gl.FRAGMENT_SHADER, fragmentShaderGLSL)
+    if (!vertexShader || !fragmentShader) {
+      gl.deleteShader(vertexShader)
+      gl.deleteShader(fragmentShader)
+      gl.deleteProgram(program)
+      return
+    }
+    gl.attachShader(program, vertexShader)
+    gl.attachShader(program, fragmentShader)
+    gl.deleteShader(vertexShader)
+    gl.deleteShader(fragmentShader)
     gl.linkProgram(program)
     gl.useProgram(program)
 

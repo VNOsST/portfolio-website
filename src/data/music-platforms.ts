@@ -1,5 +1,6 @@
 import type { ComponentType } from "react"
-import { IconBrandYoutube, IconBrandSpotify } from "@tabler/icons-react"
+import { IconBrandYoutube } from "@tabler/icons-react"
+import { SpotifyLogo } from "@/components/spotify-logo"
 
 export interface MusicPlatform {
   id: string
@@ -16,7 +17,7 @@ export const musicPlatforms = {
   spotify: {
     id: "spotify",
     name: "Spotify",
-    icon: IconBrandSpotify,
+    icon: SpotifyLogo,
   },
 } satisfies Record<string, MusicPlatform>
 
@@ -27,5 +28,7 @@ export function getMusicPlatform(id: MusicPlatformId): MusicPlatform {
 }
 
 export function getAllMusicPlatformIds(): Array<MusicPlatformId> {
-  return Object.keys(musicPlatforms) as Array<MusicPlatformId>
+  return Object.keys(musicPlatforms).filter((id): id is MusicPlatformId =>
+    Object.hasOwn(musicPlatforms, id)
+  )
 }

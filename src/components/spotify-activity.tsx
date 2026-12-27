@@ -1,13 +1,23 @@
 import { useSpotifyActivity } from "@/hooks/use-spotify"
-import { IconBrandSpotifyFilled } from "@tabler/icons-react"
+import { IconArrowUpRight } from "@tabler/icons-react"
+import { SpotifyLogo } from "./spotify-logo"
 
 function SpotifySkeleton() {
   return (
-    <div className="flex items-center gap-4 animate-pulse">
-      <div className="h-16 w-16 rounded-lg bg-muted shrink-0" />
-      <div className="flex flex-col gap-2">
-        <div className="h-4 w-32 rounded bg-muted" />
-        <div className="h-3 w-24 rounded bg-muted" />
+    <div
+      aria-hidden="true"
+      className="w-full min-w-0 max-w-sm rounded-2xl border border-border bg-background motion-safe:animate-pulse"
+    >
+      <div className="flex items-center gap-3 px-4 pt-4">
+        <div className="size-16 shrink-0 rounded-[4px] bg-muted lg:rounded-[8px]" />
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="h-3 w-20 max-w-full rounded bg-muted" />
+          <div className="h-4 w-32 max-w-full rounded bg-muted" />
+          <div className="h-3 w-24 max-w-full rounded bg-muted" />
+        </div>
+      </div>
+      <div className="px-4 py-3">
+        <div className="h-[21px] w-[76px] rounded bg-muted" />
       </div>
     </div>
   )
@@ -16,60 +26,69 @@ function SpotifySkeleton() {
 export function SpotifyActivity() {
   const { data, isLoading, isError } = useSpotifyActivity()
 
-  if (isLoading) return <SpotifySkeleton />
-  if (isError || !data) return null
+  if (isLoading) {
+    return <SpotifySkeleton />
+  }
+  if (
+    isError ||
+    !data?.songUrl?.startsWith("https://open.spotify.com/track/")
+  ) {
+    return null
+  }
 
   return (
     <a
       href={data.songUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative flex items-center gap-4 rounded-2xl border border-border bg-background p-4 pr-5 shadow-sm transition-colors hover:bg-muted/40 overflow-hidden"
+      className="group block w-full min-w-0 max-w-sm rounded-2xl border border-border bg-background shadow-sm transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
-      {/* Large decorative Spotify logo */}
-      {/* <IconBrandSpotify
-        className="absolute -right-3 -top-3 h-24 w-24 rotate-12 text-green-500/10 transition-colors group-hover:text-green-500/20"
-        strokeWidth={1.5}
-      /> */}
-
-      {/* Album art with overlay badge */}
-      <div className="relative shrink-0">
-        <img
-          src={data.albumImageUrl}
-          alt={data.album}
-          className="h-16 w-16 rounded-xl object-cover border border-border shadow-sm"
-        />
-        {data.isPlaying && (
-          <div className="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-green-500 text-white shadow-md">
-            <div className="flex gap-[2px] items-end h-3">
-              <span className="w-[3px] h-1.5 bg-white rounded-full animate-[bounce_1s_infinite]" />
-              <span className="w-[3px] h-3 bg-white rounded-full animate-[bounce_1s_infinite_0.2s]" />
-              <span className="w-[3px] h-2 bg-white rounded-full animate-[bounce_1s_infinite_0.4s]" />
-            </div>
-          </div>
+      <div className="flex items-start gap-3 px-4 pt-4">
+        {data.albumImageUrl && (
+          <img
+            src={data.albumImageUrl}
+            alt={data.album}
+            width={64}
+            height={64}
+            className="size-16 shrink-0 rounded-[4px] object-contain lg:rounded-[8px]"
+          />
         )}
-      </div>
-
-      {/* Track info */}
-      <div className="flex flex-col gap-0.5 min-w-0 z-[1]">
-        <div className="flex items-center gap-1.5 mb-0.5">
-          <IconBrandSpotifyFilled className="h-4 w-4 text-green-500 shrink-0" />
-          <p className="text-xs font-semibold text-green-600 dark:text-green-400 uppercase tracking-wider">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            {data.isPlaying && (
+              <span
+                aria-hidden="true"
+                className="size-1.5 shrink-0 rounded-full bg-green-600 dark:bg-green-400"
+              />
+            )}
             {data.isPlaying ? "Now Playing" : "Last Played"}
           </p>
+          <p className="text-sm font-bold text-foreground wrap-anywhere">
+            {data.title}
+            {data.explicit && (
+              <>
+                {" "}
+                <span
+                  className="inline-flex rounded bg-muted px-1 text-[10px] leading-4 font-semibold text-muted-foreground"
+                  title="Explicit"
+                >
+                  <span aria-hidden="true">E</span>
+                  <span className="sr-only">Explicit</span>
+                </span>
+              </>
+            )}
+          </p>
+          <p className="text-sm text-muted-foreground wrap-anywhere">
+            {data.artist}
+          </p>
         </div>
-        <p
-          className="text-sm font-bold text-foreground truncate group-hover:underline"
-          title={data.title}
-        >
-          {data.title}
-        </p>
-        <p
-          className="text-sm text-muted-foreground truncate"
-          title={data.artist}
-        >
-          {data.artist}
-        </p>
+      </div>
+      <div className="flex flex-wrap items-center justify-between pl-1 pr-4">
+        <SpotifyLogo />
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground group-hover:underline group-focus-visible:underline">
+          Open Spotify
+          <IconArrowUpRight aria-hidden="true" className="size-3 shrink-0" />
+        </span>
       </div>
     </a>
   )

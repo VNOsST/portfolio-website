@@ -1,4 +1,5 @@
-import * as React from "react"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
+import type { MouseEvent, WheelEvent } from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
 import { buildImageUrl } from "@/lib/r2"
@@ -28,72 +29,62 @@ export function ImageLightbox({
   startIndex = 0,
   title,
 }: ImageLightboxProps) {
-  const [index, setIndex] = React.useState(startIndex)
-  const [scale, setScale] = React.useState(1)
-  const [pan, setPan] = React.useState({ x: 0, y: 0 })
-  const [isDragging, setIsDragging] = React.useState(false)
-  const [isDownloading, setIsDownloading] = React.useState(false)
-  const dragStart = React.useRef({ x: 0, y: 0 })
-  const hasDragged = React.useRef(false)
-  const containerRef = React.useRef<HTMLDivElement>(null)
+  const [index, setIndex] = useState(startIndex)
+  const [scale, setScale] = useState(1)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const [isDragging, setIsDragging] = useState(false)
+  const [isDownloading, setIsDownloading] = useState(false)
+  const [previousOpen, setPreviousOpen] = useState(open)
+  const [previousStartIndex, setPreviousStartIndex] = useState(startIndex)
+  const dragStart = useRef({ x: 0, y: 0 })
+  const hasDragged = useRef(false)
+  const containerRef = useRef<HTMLDivElement>(null)
 
-  React.useEffect(() => {
+  if (open !== previousOpen || startIndex !== previousStartIndex) {
+    setPreviousOpen(open)
+    setPreviousStartIndex(startIndex)
     if (open) {
       setIndex(startIndex)
       setScale(1)
       setPan({ x: 0, y: 0 })
     }
-  }, [open, startIndex])
+  }
 
-  React.useEffect(() => {
-    if (!open) return
-
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        onOpenChange(false)
-      } else if (e.key === "ArrowLeft") {
-        setIndex((i) => {
-          const next = i > 0 ? i - 1 : images.length - 1
-          setScale(1)
-          setPan({ x: 0, y: 0 })
-          return next
-        })
-      } else if (e.key === "ArrowRight") {
-        setIndex((i) => {
-          const next = i < images.length - 1 ? i + 1 : 0
-          setScale(1)
-          setPan({ x: 0, y: 0 })
-          return next
-        })
-      } else if (e.key === "+" || e.key === "=") {
-        applyZoom(scale + 0.5, 0, 0)
-      } else if (e.key === "-") {
-        applyZoom(Math.max(scale - 0.5, 1), 0, 0)
-      }
+  const handleKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      onOpenChange(false)
+    } else if (e.key === "ArrowLeft") {
+      goPrev()
+    } else if (e.key === "ArrowRight") {
+      goNext()
+    } else if (e.key === "+" || e.key === "=") {
+      zoomIn()
+    } else if (e.key === "-") {
+      zoomOut()
     }
+  })
 
+  useEffect(() => {
+    if (!open) {
+      return
+    }
+    const onKeyDown = (e: KeyboardEvent) => handleKeyDown(e)
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [open, images.length, onOpenChange, scale])
+  }, [open])
 
   const currentImage = images[index]
 
   function goPrev() {
-    setIndex((i) => {
-      const next = i > 0 ? i - 1 : images.length - 1
-      setScale(1)
-      setPan({ x: 0, y: 0 })
-      return next
-    })
+    setIndex((i) => (i > 0 ? i - 1 : images.length - 1))
+    setScale(1)
+    setPan({ x: 0, y: 0 })
   }
 
   function goNext() {
-    setIndex((i) => {
-      const next = i < images.length - 1 ? i + 1 : 0
-      setScale(1)
-      setPan({ x: 0, y: 0 })
-      return next
-    })
+    setIndex((i) => (i < images.length - 1 ? i + 1 : 0))
+    setScale(1)
+    setPan({ x: 0, y: 0 })
   }
 
   /**
@@ -113,7 +104,9 @@ export function ImageLightbox({
    */
   function applyZoom(newScale: number, anchorX: number, anchorY: number) {
     const clamped = Math.min(Math.max(newScale, 1), 4)
-    if (clamped === scale) return
+    if (clamped === scale) {
+      return
+    }
 
     setScale((prevScale) => {
       const s = prevScale
@@ -123,16 +116,20 @@ export function ImageLightbox({
         const ry = anchorY
         const newPanX = rx * (1 - ns / s) + prevPan.x * (ns / s)
         const newPanY = ry * (1 - ns / s) + prevPan.y * (ns / s)
-        if (ns === 1) return { x: 0, y: 0 }
+        if (ns === 1) {
+          return { x: 0, y: 0 }
+        }
         return { x: newPanX, y: newPanY }
       })
       return ns
     })
   }
 
-  function getRelativeMousePos(e: React.MouseEvent): { x: number; y: number } {
+  function getRelativeMousePos(e: MouseEvent): { x: number; y: number } {
     const rect = containerRef.current?.getBoundingClientRect()
-    if (!rect) return { x: 0, y: 0 }
+    if (!rect) {
+      return { x: 0, y: 0 }
+    }
     return {
       x: e.clientX - (rect.left + rect.width / 2),
       y: e.clientY - (rect.top + rect.height / 2),
@@ -147,7 +144,7 @@ export function ImageLightbox({
     applyZoom(Math.max(scale - 0.5, 1), 0, 0)
   }
 
-  function handleImageClick(e: React.MouseEvent<HTMLImageElement>) {
+  function handleImageClick(e: MouseEvent<HTMLImageElement>) {
     if (hasDragged.current) {
       hasDragged.current = false
       return
@@ -161,21 +158,27 @@ export function ImageLightbox({
     }
   }
 
-  function handleMouseDown(e: React.MouseEvent) {
-    if (scale <= 1) return
+  function handleMouseDown(e: MouseEvent) {
+    if (scale <= 1) {
+      return
+    }
     setIsDragging(true)
     hasDragged.current = false
     dragStart.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }
   }
 
-  function handleMouseMove(e: React.MouseEvent) {
-    if (!isDragging || scale <= 1) return
+  function handleMouseMove(e: MouseEvent) {
+    if (!isDragging || scale <= 1) {
+      return
+    }
     const newPan = {
       x: e.clientX - dragStart.current.x,
       y: e.clientY - dragStart.current.y,
     }
     const dist = Math.hypot(newPan.x - pan.x, newPan.y - pan.y)
-    if (dist > 4) hasDragged.current = true
+    if (dist > 4) {
+      hasDragged.current = true
+    }
     setPan(newPan)
   }
 
@@ -183,7 +186,7 @@ export function ImageLightbox({
     setIsDragging(false)
   }
 
-  function handleWheel(e: React.WheelEvent) {
+  function handleWheel(e: WheelEvent) {
     e.preventDefault()
     const pos = getRelativeMousePos(e)
     const delta = e.deltaY < 0 ? 0.25 : -0.25
@@ -193,11 +196,15 @@ export function ImageLightbox({
   const imageUrl = buildImageUrl(currentImage.src)
 
   async function handleDownload() {
-    if (isDownloading) return
+    if (isDownloading) {
+      return
+    }
     setIsDownloading(true)
     try {
       const response = await fetch(imageUrl)
-      if (!response.ok) throw new Error("Failed to fetch image")
+      if (!response.ok) {
+        throw new Error("Failed to fetch image")
+      }
       const blob = await response.blob()
       const blobUrl = URL.createObjectURL(blob)
       const link = document.createElement("a")
@@ -205,7 +212,7 @@ export function ImageLightbox({
       // Use the last segment of the path as filename
       const filename = currentImage.src.split("/").pop() || "image"
       link.download = filename
-      document.body.appendChild(link)
+      document.body.append(link)
       link.click()
       document.body.removeChild(link)
       URL.revokeObjectURL(blobUrl)
@@ -268,7 +275,9 @@ export function ImageLightbox({
                 variant="ghost"
                 size="icon-sm"
                 className="text-white/80 hover:text-white hover:bg-white/10"
-                onClick={handleDownload}
+                onClick={() => {
+                  void handleDownload()
+                }}
                 disabled={isDownloading}
                 aria-label="Download image"
               >

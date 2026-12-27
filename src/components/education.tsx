@@ -60,7 +60,7 @@ function EducationCard({ edu }: { edu: Education }) {
               }}
             >
               <IconAward className="h-3.5 w-3.5" />
-              Scholar's List
+              Scholar&apos;s List
             </Badge>
           )}
         </CardContent>
@@ -103,7 +103,9 @@ export function EducationSection({ compact }: { compact?: boolean }) {
     </>
   )
 
-  if (compact) return content
+  if (compact) {
+    return content
+  }
 
   return (
     <section id="education" className="scroll-mt-16 py-12 sm:py-16">

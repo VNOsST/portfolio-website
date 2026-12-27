@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { certifications } from "@/data/certifications"
 import { CredlyBadge } from "@/components/credly-badge"
 import { IconCalendar, IconBuilding } from "@tabler/icons-react"
@@ -7,7 +7,9 @@ import type { Certification } from "@/types"
 function formatCertDate(
   date: Certification["issueDate"] | Certification["expirationDate"]
 ) {
-  if (!date?.month && !date?.year) return null
+  if (!date?.month && !date?.year) {
+    return null
+  }
   return [date.month, date.year].filter(Boolean).join(" ")
 }
 
@@ -71,7 +73,9 @@ export function CertificationSection({ compact }: { compact?: boolean }) {
     </>
   )
 
-  if (compact) return content
+  if (compact) {
+    return content
+  }
 
   return (
     <section id="certifications" className="scroll-mt-16 py-12 sm:py-16">

@@ -37,12 +37,18 @@ export function monthsBetween(start: Date, end: Date | null): number {
 
 export function formatDuration(start: Date, end: Date | null): string | null {
   const totalMonths = monthsBetween(start, end)
-  if (totalMonths <= 0) return null
+  if (totalMonths <= 0) {
+    return null
+  }
   const years = Math.floor(totalMonths / 12)
   const months = totalMonths % 12
   const parts: Array<string> = []
-  if (years > 0) parts.push(`${years} yr${years > 1 ? "s" : ""}`)
-  if (months > 0) parts.push(`${months} mo${months > 1 ? "s" : ""}`)
+  if (years > 0) {
+    parts.push(`${years} yr${years > 1 ? "s" : ""}`)
+  }
+  if (months > 0) {
+    parts.push(`${months} mo${months > 1 ? "s" : ""}`)
+  }
   return parts.join(" ")
 }
 
@@ -61,7 +67,9 @@ interface DatedPosition {
 export function getExperienceDateRange(
   positions: Array<DatedPosition>
 ): { startDate: Date; endDate: Date | null } | null {
-  if (positions.length === 0) return null
+  if (positions.length === 0) {
+    return null
+  }
   let earliest = positions[0].startDate
   let latest: Date | null = positions[0].endDate
   let hasPresent = positions[0].endDate === null

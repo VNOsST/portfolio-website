@@ -43,16 +43,16 @@ export function APIGatewayIcon({ className }: { className?: string }) {
           y2="0%"
           id="apigateway-grad"
         >
-          <stop stop-color="#B0084D" offset="0%"></stop>
-          <stop stop-color="#FF4F8B" offset="100%"></stop>
+          <stop stopColor="#B0084D" offset="0%"></stop>
+          <stop stopColor="#FF4F8B" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_-Amazon-API-Gateway_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g id="Rectangle" fill="url(#apigateway-grad)">
           <rect x="0" y="0" width="80" height="80"></rect>
@@ -84,16 +84,16 @@ export function DynamoDBIcon({ className }: { className?: string }) {
       <title>DynamoDB</title>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="dynamodb-grad">
-          <stop stop-color="#2E27AD" offset="0%"></stop>
-          <stop stop-color="#527FFF" offset="100%"></stop>
+          <stop stopColor="#2E27AD" offset="0%"></stop>
+          <stop stopColor="#527FFF" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_Amazon-DynamoDB_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g id="Icon-Architecture-BG/64/Database" fill="url(#dynamodb-grad)">
           <rect id="Rectangle" x="0" y="0" width="80" height="80"></rect>
@@ -120,16 +120,16 @@ export function CognitoIcon({ className }: { className?: string }) {
       <title>Cognito</title>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="cognito-grad">
-          <stop stop-color="#BD0816" offset="0%"></stop>
-          <stop stop-color="#FF5252" offset="100%"></stop>
+          <stop stopColor="#BD0816" offset="0%"></stop>
+          <stop stopColor="#FF5252" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_Amazon-Cognito_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g
           id="Icon-Architecture-BG/64/Security-Identity-Compliance"
@@ -165,16 +165,16 @@ export function CloudFormationIcon({ className }: { className?: string }) {
           y2="0%"
           id="cloudformation-grad"
         >
-          <stop stop-color="#B0084D" offset="0%"></stop>
-          <stop stop-color="#FF4F8B" offset="100%"></stop>
+          <stop stopColor="#B0084D" offset="0%"></stop>
+          <stop stopColor="#FF4F8B" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_AWS-CloudFormation_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g
           id="Icon-Architecture-BG/64/Management-Governance"
@@ -205,16 +205,16 @@ export function ECSIcon({ className }: { className?: string }) {
       <desc>Created with Sketch.</desc>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="ecs-grad">
-          <stop stop-color="#C8511B" offset="0%"></stop>
-          <stop stop-color="#FF9900" offset="100%"></stop>
+          <stop stopColor="#C8511B" offset="0%"></stop>
+          <stop stopColor="#FF9900" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_Amazon-Elastic-Container-Service_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g id="Icon-Architecture-BG/64/Containers" fill="url(#ecs-grad)">
           <rect id="Rectangle" x="0" y="0" width="80" height="80"></rect>
@@ -243,16 +243,16 @@ export function SSMIcon({ className }: { className?: string }) {
       <desc>Created with Sketch.</desc>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="ssm-grad">
-          <stop stop-color="#B0084D" offset="0%"></stop>
-          <stop stop-color="#FF4F8B" offset="100%"></stop>
+          <stop stopColor="#B0084D" offset="0%"></stop>
+          <stop stopColor="#FF4F8B" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_AWS-Systems-Manager_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g
           id="Icon-Architecture-BG/64/Management-Governance"
@@ -283,16 +283,16 @@ export const S3Icon = ({ className }: { className?: string }) => {
       <title>Icon-Architecture/64/Arch_Amazon-Simple-Storage-Service_64</title>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="s3-grad">
-          <stop stop-color="#1B660F" offset="0%"></stop>
-          <stop stop-color="#6CAE3E" offset="100%"></stop>
+          <stop stopColor="#1B660F" offset="0%"></stop>
+          <stop stopColor="#6CAE3E" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_Amazon-Simple-Storage-Service_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g id="Rectangle" fill="url(#s3-grad)">
           <rect x="0" y="0" width="80" height="80"></rect>
@@ -326,16 +326,16 @@ export const SQSIcon = ({ className }: { className?: string }) => {
       <desc>Created with Sketch.</desc>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="sqs-grad">
-          <stop stop-color="#B0084D" offset="0%"></stop>
-          <stop stop-color="#FF4F8B" offset="100%"></stop>
+          <stop stopColor="#B0084D" offset="0%"></stop>
+          <stop stopColor="#FF4F8B" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_AWS-Simple-Queue-Service_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g
           id="Icon-Architecture-BG/64/Application-Integration"
@@ -369,16 +369,16 @@ export const SNSIcon = ({ className }: { className?: string }) => {
       <desc>Created with Sketch.</desc>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="sns-grad">
-          <stop stop-color="#B0084D" offset="0%"></stop>
-          <stop stop-color="#FF4F8B" offset="100%"></stop>
+          <stop stopColor="#B0084D" offset="0%"></stop>
+          <stop stopColor="#FF4F8B" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_AWS-Simple-Notification-Service_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g
           id="Icon-Architecture-BG/64/Application-Integration"
@@ -416,16 +416,16 @@ export const ElasticCacheIcon = ({ className }: { className?: string }) => {
           y2="0%"
           id="elasticcache-grad"
         >
-          <stop stop-color="#2E27AD" offset="0%"></stop>
-          <stop stop-color="#527FFF" offset="100%"></stop>
+          <stop stopColor="#2E27AD" offset="0%"></stop>
+          <stop stopColor="#527FFF" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_Amazon-ElastiCache_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g id="Icon-Architecture-BG/64/Database" fill="url(#elasticcache-grad)">
           <rect id="Rectangle" x="0" y="0" width="80" height="80"></rect>
@@ -456,16 +456,16 @@ export const ECRIcon = ({ className }: { className?: string }) => {
       <desc>Created with Sketch.</desc>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="ecr-grad">
-          <stop stop-color="#C8511B" offset="0%"></stop>
-          <stop stop-color="#FF9900" offset="100%"></stop>
+          <stop stopColor="#C8511B" offset="0%"></stop>
+          <stop stopColor="#FF9900" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_Amazon-Elastic-Container-Registry_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g id="Icon-Architecture-BG/64/Containers" fill="url(#ecr-grad)">
           <rect id="Rectangle" x="0" y="0" width="80" height="80"></rect>
@@ -494,16 +494,16 @@ export const ALBIcon = ({ className }: { className?: string }) => {
       <desc>Created with Sketch.</desc>
       <defs>
         <linearGradient x1="0%" y1="100%" x2="100%" y2="0%" id="alb-grad">
-          <stop stop-color="#4D27A8" offset="0%"></stop>
-          <stop stop-color="#A166FF" offset="100%"></stop>
+          <stop stopColor="#4D27A8" offset="0%"></stop>
+          <stop stopColor="#A166FF" offset="100%"></stop>
         </linearGradient>
       </defs>
       <g
         id="Icon-Architecture/64/Arch_Elastic-Load-Balancing_64"
         stroke="none"
-        stroke-width="1"
+        strokeWidth="1"
         fill="none"
-        fill-rule="evenodd"
+        fillRule="evenodd"
       >
         <g
           id="Icon-Architecture-BG/64/Networking-Content-Delivery"
