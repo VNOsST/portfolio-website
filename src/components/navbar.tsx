@@ -2,17 +2,12 @@ import { useState, useEffect } from "react"
 import { Link, useNavigate, useLocation } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ModeToggle } from "@/components/mode-toggle"
-import { NameToggle } from "@/components/name-toggle"
-import { profile } from "@/data/profile"
-import { buildImageUrl } from "@/lib/r2"
 import {
   IconMenu,
   IconUser,
   IconBriefcase,
   IconSchool,
-  IconMapPin,
 } from "@tabler/icons-react"
 
 type NavLink =
@@ -35,6 +30,10 @@ const linkClass =
 const mobileLinkClass =
   "flex items-center gap-3 px-4 py-3 text-base font-medium text-foreground hover:text-primary transition-colors rounded-lg hover:bg-accent"
 
+function scrollToHash(hash: string) {
+  document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" })
+}
+
 export function Navbar() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -49,13 +48,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const scrollToHash = (hash: string) => {
-    const el = document.getElementById(hash)
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" })
-    }
-  }
-
   const handleHashClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     hash: string
@@ -65,7 +57,9 @@ export function Navbar() {
     if (location.pathname === "/") {
       scrollToHash(hash)
     } else {
-      navigate({ to: "/", hash })
+      navigate({ to: "/", hash }).catch((error: unknown) => {
+        console.error("Could not navigate to section", error)
+      })
       setTimeout(() => scrollToHash(hash), 100)
     }
   }

@@ -23,6 +23,7 @@ The source for [samton.dev](https://samton.dev), the personal portfolio of Ton T
 ## Run locally
 
 [Bun](https://bun.sh/) is the primary package manager for this repository.
+Oxlint also needs Node.js 22.18 or later on the 22.x line, or Node.js 24 or later, to load the Cloudflare preset.
 
 ```bash
 git clone https://github.com/VNOsST/portfolio-website.git
@@ -59,7 +60,7 @@ The R2 and Spotify integrations are optional for local development. See [docs/R2
 | `bun run build` | Create a production build in `dist/`. |
 | `bun run preview` | Preview the production build locally. |
 | `bun run test` | Run the Vitest test suite once. |
-| `bun run lint` | Check the code with Oxlint. |
+| `bun run lint` | Check the website and Spotify Worker with Cloudflare’s Oxlint preset. |
 | `bun run lint:fix` | Fix supported lint issues. |
 | `bun run fmt` | Format the code with Oxfmt. |
 | `bun run fmt:check` | Check formatting without changing files. |

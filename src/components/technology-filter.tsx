@@ -40,7 +40,9 @@ export function TechnologyFilter({
   }, [availableOptions])
 
   function addFilter(id: TechnologyId) {
-    if (!value.includes(id)) onChange([...value, id])
+    if (!value.includes(id)) {
+      onChange([...value, id])
+    }
   }
 
   function removeFilter(id: TechnologyId) {
@@ -52,8 +54,10 @@ export function TechnologyFilter({
       <div className="flex items-center gap-2 flex-wrap">
         <ComboboxPrimitive.Root
           value={null}
-          onValueChange={(v: string | null) => {
-            if (v) addFilter(v as TechnologyId)
+          onValueChange={(id: TechnologyId | null) => {
+            if (id) {
+              addFilter(id)
+            }
           }}
           items={sortedOptions}
         >

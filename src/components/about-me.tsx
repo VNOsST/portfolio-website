@@ -32,13 +32,13 @@ import {
   IconBrandFacebook,
   IconBrandDiscord,
   IconLinkPlus,
-  IconBrandSpotify,
   IconBrandSteam,
 } from "@tabler/icons-react"
 import { SkillsSection } from "./skills"
 import { EducationSection } from "./education"
 import { CertificationSection } from "./certifications"
 import { SpotifyActivity } from "./spotify-activity"
+import { SpotifyLogo } from "./spotify-logo"
 
 function ArtistChip({ artist }: { artist: Artist }) {
   const Icon = artist.icon
@@ -57,16 +57,25 @@ function ArtistChip({ artist }: { artist: Artist }) {
           const mp = getMusicPlatform(platform)
           const PlatformIcon = mp.icon
           return (
-            <DropdownMenuItem key={platform}>
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 w-full cursor-pointer"
-              >
-                <PlatformIcon className="h-4 w-4" />
-                {mp.name}
-              </a>
+            <DropdownMenuItem
+              key={platform}
+              label={mp.name}
+              className={
+                platform === "spotify" ? "cursor-pointer p-0" : "cursor-pointer"
+              }
+              render={
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={
+                    platform === "spotify" ? "Listen on Spotify" : undefined
+                  }
+                />
+              }
+            >
+              <PlatformIcon />
+              {platform !== "spotify" && mp.name}
             </DropdownMenuItem>
           )
         })}
@@ -111,7 +120,7 @@ function PersonalSection() {
       {/* Music */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <IconMusic className="h-5 w-5 text-muted-foreground" />
               <CardTitle>Music</CardTitle>
@@ -120,10 +129,11 @@ function PersonalSection() {
               href={profile.spotify}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted shrink-0"
+              aria-label="Follow me on Spotify"
+              className="inline-flex shrink-0 items-center rounded-full border border-border bg-background pr-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
-              <IconBrandSpotify className="h-4 w-4 shrink-0" />
-              Follow me on Spotify
+              <SpotifyLogo />
+              Follow me
             </a>
           </div>
           <CardDescription>
@@ -216,7 +226,11 @@ export function AboutMe() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <Tabs
           value={activeTab}
-          onValueChange={(value) => setActiveTab(value as TabValue)}
+          onValueChange={(value: unknown) => {
+            if (value === "professional" || value === "personal") {
+              setActiveTab(value)
+            }
+          }}
           className="w-full"
         >
           <div className="flex flex-col gap-8 mb-6">

@@ -21,18 +21,20 @@ const SPOTIFY_OAUTH_ERRORS = new Set([
 ])
 
 interface SpotifyTrack {
+  type: "track"
   name: string
+  explicit: boolean
   artists: Array<{ name: string }>
   album: {
     name: string
     images: Array<{ url: string; height: number; width: number }>
   }
-  external_urls: { spotify: string }
+  external_urls: { spotify?: string }
 }
 
 interface SpotifyCurrentlyPlayingResponse {
   is_playing: boolean
-  item: SpotifyTrack | null
+  item: SpotifyTrack | { type: "episode" } | null
 }
 
 interface SpotifyRecentlyPlayedItem {
@@ -45,6 +47,28 @@ interface SpotifyRecentlyPlayedResponse {
 }
 
 const CACHE_TTL_SECONDS = 180 // 3 minutes
+
+function getTrackActivity(
+  track: SpotifyTrack,
+  isPlaying: boolean,
+  playedAt?: string
+) {
+  const songUrl = track.external_urls.spotify
+  if (!songUrl) {
+    return null
+  }
+
+  return {
+    isPlaying,
+    title: track.name,
+    artist: track.artists.map((artist) => artist.name).join(", "),
+    album: track.album.name,
+    albumImageUrl: track.album.images[0]?.url ?? "",
+    songUrl,
+    explicit: track.explicit,
+    playedAt,
+  }
+}
 
 function getAllowedOrigins(env: Env): Array<string> {
   return env.CLIENT_ORIGIN.split(",")
@@ -119,25 +143,18 @@ export default {
         }
       )
 
-      let body: string | null = null
+      let activity: ReturnType<typeof getTrackActivity> = null
 
       if (currentlyPlaying.status === 200) {
         const data =
-          (await currentlyPlaying.json()) as SpotifyCurrentlyPlayingResponse
-        if (data.item) {
-          body = JSON.stringify({
-            isPlaying: true,
-            title: data.item.name,
-            artist: data.item.artists.map((a) => a.name).join(", "),
-            album: data.item.album.name,
-            albumImageUrl: data.item.album.images[0]?.url ?? "",
-            songUrl: data.item.external_urls.spotify,
-          })
+          await currentlyPlaying.json<SpotifyCurrentlyPlayingResponse>()
+        if (data.is_playing && data.item?.type === "track") {
+          activity = getTrackActivity(data.item, true)
         }
       }
 
       // Fallback to recently played
-      if (!body) {
+      if (!activity) {
         const recentlyPlayed = await fetch(
           "https://api.spotify.com/v1/me/player/recently-played?limit=1",
           {
@@ -150,20 +167,18 @@ export default {
         }
 
         const recentData =
-          (await recentlyPlayed.json()) as SpotifyRecentlyPlayedResponse
+          await recentlyPlayed.json<SpotifyRecentlyPlayedResponse>()
         const lastTrack = recentData.items[0]
-        body = JSON.stringify({
-          isPlaying: false,
-          title: lastTrack.track.name,
-          artist: lastTrack.track.artists.map((a) => a.name).join(", "),
-          album: lastTrack.track.album.name,
-          albumImageUrl: lastTrack.track.album.images[0]?.url ?? "",
-          songUrl: lastTrack.track.external_urls.spotify,
-          playedAt: lastTrack.played_at,
-        })
+        if (lastTrack) {
+          activity = getTrackActivity(
+            lastTrack.track,
+            false,
+            lastTrack.played_at
+          )
+        }
       }
 
-      const response = new Response(body, {
+      const response = new Response(JSON.stringify(activity), {
         headers: {
           "Content-Type": "application/json",
           "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}`,
@@ -214,15 +229,20 @@ async function getAccessToken(env: Env): Promise<string> {
   })
 
   if (!response.ok) {
-    const data = (await response.json().catch(() => null)) as {
-      error?: unknown
-    } | null
-    const code = data?.error
+    const data = await response.json().catch(() => null)
+    const code =
+      data && typeof data === "object" && "error" in data
+        ? data.error
+        : undefined
     const reason =
-      typeof code === "string" && SPOTIFY_OAUTH_ERRORS.has(code) ? ` (${code})` : ""
-    throw new Error(`Spotify token refresh failed: HTTP ${response.status}${reason}`)
+      typeof code === "string" && SPOTIFY_OAUTH_ERRORS.has(code)
+        ? ` (${code})`
+        : ""
+    throw new Error(
+      `Spotify token refresh failed: HTTP ${response.status}${reason}`
+    )
   }
 
-  const data = (await response.json()) as SpotifyTokenResponse
+  const data = await response.json<SpotifyTokenResponse>()
   return data.access_token
 }

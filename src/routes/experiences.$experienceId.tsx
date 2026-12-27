@@ -9,7 +9,10 @@ export const Route = createFileRoute("/experiences/$experienceId")({
   component: ExperienceDetailPage,
   loader: ({ params }) => {
     const experience = experiences.find((e) => e.id === params.experienceId)
-    if (!experience) throw notFound()
+    if (!experience) {
+      // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router handles its own not-found object.
+      throw notFound()
+    }
     return { experience }
   },
 })

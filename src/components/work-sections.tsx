@@ -14,7 +14,7 @@ import {
 import type { TechnologyId } from "@/types"
 
 const technologiesParser = parseAsArrayOf(
-  parseAsStringLiteral(getAllTechnologyIds() as ReadonlyArray<TechnologyId>)
+  parseAsStringLiteral(getAllTechnologyIds())
 ).withDefault([])
 
 export function WorkSections({
@@ -35,22 +35,32 @@ export function WorkSections({
   const allTechIds = useMemo(() => getAllTechnologyIds(), [])
 
   function setActiveFilters(value: Array<TechnologyId>) {
-    setActiveFiltersRaw(value)
+    setActiveFiltersRaw(value).catch((error: unknown) => {
+      console.error("Could not update technology filters", error)
+    })
   }
 
   function toggleFilter(id: TechnologyId) {
     if (location.pathname !== "/work") {
-      navigate({ to: "/work", search: { tech: id } })
+      navigate({ to: "/work", search: { tech: id } }).catch(
+        (error: unknown) => {
+          console.error("Could not open work page", error)
+        }
+      )
       return
     }
 
     setActiveFiltersRaw((prev) =>
       prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id]
-    )
+    ).catch((error: unknown) => {
+      console.error("Could not update technology filters", error)
+    })
   }
 
   const filteredExperiences = useMemo(() => {
-    if (activeFilters.length === 0) return experiences
+    if (activeFilters.length === 0) {
+      return experiences
+    }
     return experiences.filter((exp) => {
       const allTech = exp.positions.flatMap((p) => p.technologies)
       return matchesAnyTechnologyFilter(allTech, activeFilters)
@@ -58,7 +68,9 @@ export function WorkSections({
   }, [activeFilters])
 
   const filteredProjects = useMemo(() => {
-    if (activeFilters.length === 0) return projects
+    if (activeFilters.length === 0) {
+      return projects
+    }
     return projects.filter((project) =>
       matchesAnyTechnologyFilter(project.technologies, activeFilters)
     )

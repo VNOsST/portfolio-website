@@ -6,6 +6,7 @@
     "prettier.config.js",
     "vite.config.js"
   ],
+  "exclude": ["node_modules", "spotify-worker"],
 
   "compilerOptions": {
     "target": "ES2022",

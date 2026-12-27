@@ -8,20 +8,24 @@ const DELETING_SPEED = 40
 export function NameToggle() {
   const [isVietnamese, setIsVietnamese] = useState(true)
   const [displayText, setDisplayText] = useState(profile.vietnameseName)
-  const isAnimating = useRef(false)
+  const [isAnimating, setIsAnimating] = useState(false)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined
   )
 
   useEffect(() => {
     return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
     }
   }, [])
 
   const toggle = () => {
-    if (isAnimating.current) return
-    isAnimating.current = true
+    if (isAnimating) {
+      return
+    }
+    setIsAnimating(true)
 
     const current = displayText
     const target = isVietnamese ? profile.englishName : profile.vietnameseName
@@ -34,7 +38,7 @@ export function NameToggle() {
         function typeStep() {
           if (typed >= target.length) {
             setDisplayText(target)
-            isAnimating.current = false
+            setIsAnimating(false)
             setIsVietnamese(nextIsVietnamese)
             return
           }
@@ -54,8 +58,9 @@ export function NameToggle() {
 
   return (
     <button
+      type="button"
       onClick={toggle}
-      disabled={isAnimating.current}
+      disabled={isAnimating}
       className="group inline-flex items-center gap-2"
       aria-label={`Toggle name. Current: ${displayText}`}
     >

@@ -15,8 +15,8 @@ export const CloudflarePagesIcon = ({ className }: { className?: string }) => {
         gradientTransform="matrix(155.9359 0 0 -364.3 119.128 47001.098)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#eb6f07" />
-        <stop offset="1" stop-color="#fab743" />
+        <stop offset="0" stopColor="#eb6f07" />
+        <stop offset="1" stopColor="#fab743" />
       </linearGradient>
       <path
         fill="url(#a)"
@@ -31,8 +31,8 @@ export const CloudflarePagesIcon = ({ className }: { className?: string }) => {
         gradientTransform="matrix(149.7049 0 0 -194.8 131.59 25305.098)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#d96504" />
-        <stop offset="1" stop-color="#d96504" stop-opacity="0" />
+        <stop offset="0" stopColor="#d96504" />
+        <stop offset="1" stopColor="#d96504" stopOpacity="0" />
       </linearGradient>
       <path
         fill="url(#b)"
@@ -48,8 +48,8 @@ export const CloudflarePagesIcon = ({ className }: { className?: string }) => {
         gradientTransform="matrix(95.8 0 0 -101.1 239.4 13048.3)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#eb6f07" />
-        <stop offset="1" stop-color="#eb720a" stop-opacity="0" />
+        <stop offset="0" stopColor="#eb6f07" />
+        <stop offset="1" stopColor="#eb720a" stopOpacity="0" />
       </linearGradient>
       <path
         fill="url(#c)"
@@ -65,8 +65,8 @@ export const CloudflarePagesIcon = ({ className }: { className?: string }) => {
         gradientTransform="matrix(207.975 0 0 -375 275.025 48376)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#ee6f05" />
-        <stop offset="1" stop-color="#fab743" />
+        <stop offset="0" stopColor="#ee6f05" />
+        <stop offset="1" stopColor="#fab743" />
       </linearGradient>
       <path
         fill="url(#d)"
@@ -81,9 +81,9 @@ export const CloudflarePagesIcon = ({ className }: { className?: string }) => {
         gradientTransform="matrix(118.9101 0 0 -375.1 361.09 48388.902)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#d96504" stop-opacity=".8" />
-        <stop offset=".498" stop-color="#d96504" stop-opacity=".2" />
-        <stop offset="1" stop-color="#d96504" stop-opacity="0" />
+        <stop offset="0" stopColor="#d96504" stopOpacity=".8" />
+        <stop offset=".498" stopColor="#d96504" stopOpacity=".2" />
+        <stop offset="1" stopColor="#d96504" stopOpacity="0" />
       </linearGradient>
       <path
         fill="url(#e)"
@@ -98,8 +98,8 @@ export const CloudflarePagesIcon = ({ className }: { className?: string }) => {
         gradientTransform="matrix(201.2571 0 0 -375 180.743 48376)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#ffa95f" />
-        <stop offset="1" stop-color="#ffebc8" />
+        <stop offset="0" stopColor="#ffa95f" />
+        <stop offset="1" stopColor="#ffebc8" />
       </linearGradient>
       <path
         fill="url(#f)"
@@ -114,8 +114,8 @@ export const CloudflarePagesIcon = ({ className }: { className?: string }) => {
         gradientTransform="matrix(109.2571 0 0 -375 364.743 48376)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity=".5" />
-        <stop offset="1" stop-color="#fff" stop-opacity=".1" />
+        <stop offset="0" stopColor="#fff" stopOpacity=".5" />
+        <stop offset="1" stopColor="#fff" stopOpacity=".1" />
       </linearGradient>
       <path
         fill="url(#g)"
@@ -131,8 +131,8 @@ export const CloudflarePagesIcon = ({ className }: { className?: string }) => {
         gradientTransform="matrix(107.2571 0 0 -371.4 274.743 47913.2)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity=".5" />
-        <stop offset="1" stop-color="#fff" stop-opacity=".1" />
+        <stop offset="0" stopColor="#fff" stopOpacity=".5" />
+        <stop offset="1" stopColor="#fff" stopOpacity=".1" />
       </linearGradient>
       <path
         fill="url(#h)"

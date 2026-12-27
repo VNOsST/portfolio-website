@@ -9,7 +9,10 @@ export const Route = createFileRoute("/projects/$projectId")({
   component: ProjectDetailPage,
   loader: ({ params }) => {
     const project = projects.find((p) => p.id === params.projectId)
-    if (!project) throw notFound()
+    if (!project) {
+      // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router handles its own not-found object.
+      throw notFound()
+    }
     return { project }
   },
 })

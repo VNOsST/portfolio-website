@@ -14,7 +14,9 @@ export function BadgeScrollRow({ children, className }: BadgeScrollRowProps) {
 
   const updateScrollState = useCallback(() => {
     const el = scrollRef.current
-    if (!el) return
+    if (!el) {
+      return
+    }
     const { scrollLeft, scrollWidth, clientWidth } = el
     setCanScrollLeft(scrollLeft > 1)
     setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 1)
@@ -22,7 +24,9 @@ export function BadgeScrollRow({ children, className }: BadgeScrollRowProps) {
 
   useEffect(() => {
     const el = scrollRef.current
-    if (!el) return
+    if (!el) {
+      return
+    }
     updateScrollState()
     el.addEventListener("scroll", updateScrollState, { passive: true })
     const ro = new ResizeObserver(updateScrollState)

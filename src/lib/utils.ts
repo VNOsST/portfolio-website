@@ -20,7 +20,9 @@ export function getYouTubeEmbedUrl(url: string): string | null {
       videoId = parsed.searchParams.get("v")
     }
 
-    if (!videoId) return null
+    if (!videoId) {
+      return null
+    }
     return `https://www.youtube.com/embed/${videoId}`
   } catch {
     return null

@@ -1,4 +1,4 @@
-import * as React from "react"
+import { cloneElement, isValidElement } from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
@@ -51,14 +51,11 @@ function Button({
   VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
   const classes = cn(buttonVariants({ variant, size, className }))
 
-  if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children, {
-      className: cn(
-        classes,
-        (children.props as { className?: string }).className
-      ),
+  if (asChild && isValidElement<{ className?: string }>(children)) {
+    return cloneElement(children, {
+      className: cn(classes, children.props.className),
       ...props,
-    } as React.Attributes)
+    })
   }
 
   return (

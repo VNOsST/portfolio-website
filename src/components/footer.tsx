@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { profile } from "@/data/profile"
@@ -9,7 +10,7 @@ import {
 } from "@tabler/icons-react"
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  const [currentYear] = useState(() => new Date().getFullYear())
 
   return (
     <footer className="py-10">

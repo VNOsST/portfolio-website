@@ -25,7 +25,7 @@ export function RmitIcon({ className }: { className?: string }) {
             />
           </g>
           <g transform="matrix(1.25,0,0,-1.25,-466.52532,3.9224058)" id="g5108">
-            <g clip-path="url(#clipPath5112)" id="g5110">
+            <g clipPath="url(#clipPath5112)" id="g5110">
               <g transform="translate(568.7147,32.5637)" id="g5116">
                 <path
                   d="m 0,0 0,0.924 -2.714,0 0,18.015 c 4.148,0.207 4.857,-0.681 5.389,-4.446 l 0.911,0 -0.323,5.184 -15.756,0 -0.321,-5.184 0.935,0 c 0.536,3.765 1.236,4.653 5.392,4.446 l 0,-18.015 -2.716,0 L -9.203,0 0,0"
